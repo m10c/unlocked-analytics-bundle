@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace M10c\UnlockedAnalyticsBundle;
 
+use M10c\UnlockedAnalyticsBundle\Doctrine\AnalyticsUuidType;
 use M10c\UnlockedAnalyticsBundle\Storage\ClickHouseEventStore;
 use M10c\UnlockedAnalyticsBundle\Storage\DoctrineEventStore;
 use M10c\UnlockedAnalyticsBundle\Storage\EventStoreInterface;
@@ -79,6 +80,7 @@ final class M10cUnlockedAnalyticsBundle extends AbstractBundle
         ];
 
         $builder->prependExtensionConfig('doctrine', [
+            'dbal' => ['types' => [AnalyticsUuidType::NAME => AnalyticsUuidType::class]],
             'orm' => [
                 'mappings' => [
                     'M10cUnlockedAnalyticsBundle' => $mapping,
