@@ -59,7 +59,7 @@ final class M10cUnlockedAnalyticsBundle extends AbstractBundle
 
         $container->import('../config/services.yaml');
         if ('clickhouse' === $storage) {
-            $container->import('../config/services_clickhouse.yaml');
+            $container->import('../config/clickhouse.yaml');
         }
 
         $container->services()->alias(
