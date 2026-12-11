@@ -58,6 +58,9 @@ final class M10cUnlockedAnalyticsBundle extends AbstractBundle
         $builder->setParameter('m10c_unlocked_analytics.clickhouse_dsn', (string) $dsn);
 
         $container->import('../config/services.yaml');
+        if ('clickhouse' === $storage) {
+            $container->import('../config/services_clickhouse.yaml');
+        }
 
         $container->services()->alias(
             EventStoreInterface::class,
