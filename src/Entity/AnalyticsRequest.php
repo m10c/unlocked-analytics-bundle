@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace M10c\UnlockedAnalyticsBundle\Entity;
 
 use Doctrine\ORM\Mapping as ORM;
-use Ramsey\Uuid\Doctrine\UuidGenerator;
-use Ramsey\Uuid\UuidInterface;
+use M10c\UnlockedAnalyticsBundle\Doctrine\AnalyticsUuidType;
+use Symfony\Component\Uid\Uuid;
 
 #[ORM\Entity]
 #[ORM\Table(name: 'analytics_request')]
@@ -14,9 +14,9 @@ class AnalyticsRequest
 {
     #[ORM\Id]
     #[ORM\GeneratedValue(strategy: 'CUSTOM')]
-    #[ORM\CustomIdGenerator(class: UuidGenerator::class)]
-    #[ORM\Column(type: 'uuid', unique: true)]
-    public UuidInterface $id;
+    #[ORM\CustomIdGenerator(class: 'doctrine.uuid_generator')]
+    #[ORM\Column(type: AnalyticsUuidType::NAME, unique: true)]
+    public Uuid $id;
 
     #[ORM\Column(type: 'boolean')]
     public bool $batch = false;
