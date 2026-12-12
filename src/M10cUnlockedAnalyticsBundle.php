@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace M10c\UnlockedAnalyticsBundle;
 
+use M10c\UnlockedAnalyticsBundle\Doctrine\AnalyticsUuidType;
 use M10c\UnlockedAnalyticsBundle\Storage\ClickHouseEventStore;
 use M10c\UnlockedAnalyticsBundle\Storage\DoctrineEventStore;
 use M10c\UnlockedAnalyticsBundle\Storage\EventStoreInterface;
@@ -57,6 +58,9 @@ final class M10cUnlockedAnalyticsBundle extends AbstractBundle
         $builder->setParameter('m10c_unlocked_analytics.clickhouse_dsn', (string) $dsn);
 
         $container->import('../config/services.yaml');
+        if ('clickhouse' === $storage) {
+            $container->import('../config/clickhouse.yaml');
+        }
 
         $container->services()->alias(
             EventStoreInterface::class,
@@ -79,6 +83,7 @@ final class M10cUnlockedAnalyticsBundle extends AbstractBundle
         ];
 
         $builder->prependExtensionConfig('doctrine', [
+            'dbal' => ['types' => [AnalyticsUuidType::NAME => AnalyticsUuidType::class]],
             'orm' => [
                 'mappings' => [
                     'M10cUnlockedAnalyticsBundle' => $mapping,

@@ -8,7 +8,7 @@ use M10c\UnlockedAnalyticsBundle\ClickHouse\ClickHouseClient;
 use M10c\UnlockedAnalyticsBundle\ClickHouse\ClickHouseSchemaInstaller;
 use M10c\UnlockedAnalyticsBundle\Entity\AnalyticsEvent;
 use M10c\UnlockedAnalyticsBundle\Entity\AnalyticsRequest;
-use Ramsey\Uuid\Uuid;
+use Symfony\Component\Uid\Uuid;
 
 /**
  * Stores events in ClickHouse. The raw request is not retained; each event is
@@ -46,7 +46,7 @@ final class ClickHouseEventStore implements EventStoreInterface
     public static function toRow(AnalyticsEvent $event, string $now): array
     {
         return [
-            'id' => Uuid::uuid4()->toString(),
+            'id' => Uuid::v4()->toRfc4122(),
             'anonymous_id' => $event->anonymousId,
             'user_id' => $event->userId,
             'type' => $event->type,

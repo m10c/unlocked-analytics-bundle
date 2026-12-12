@@ -1,0 +1,19 @@
+services:
+    M10c\UnlockedAnalyticsBundle\ClickHouse\ClickHouseClient:
+        arguments:
+            - '%m10c_unlocked_analytics.clickhouse_dsn%'
+
+    M10c\UnlockedAnalyticsBundle\ClickHouse\ClickHouseSchemaInstaller:
+        public: true
+        arguments:
+            - '@M10c\UnlockedAnalyticsBundle\ClickHouse\ClickHouseClient'
+
+    M10c\UnlockedAnalyticsBundle\Storage\ClickHouseEventStore:
+        arguments:
+            - '@M10c\UnlockedAnalyticsBundle\ClickHouse\ClickHouseClient'
+            - '@M10c\UnlockedAnalyticsBundle\ClickHouse\ClickHouseSchemaInstaller'
+
+    M10c\UnlockedAnalyticsBundle\Command\InstallClickHouseSchemaCommand:
+        arguments:
+            - '@M10c\UnlockedAnalyticsBundle\ClickHouse\ClickHouseSchemaInstaller'
+        tags: ['console.command']
